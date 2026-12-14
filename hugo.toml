@@ -74,6 +74,14 @@ home = ["HTML", "RSS", "JSON"]
 page = ["HTML"]
 
 
+# Sitemap：供搜索引擎抓取全站文章
+# 访问 /sitemap.xml 查看；robots.txt 已自动声明该地址
+# 需要在 sitemap 中排除的页面，在对应 front matter 写 sitemap.disable: true
+[sitemap]
+changefreq = "weekly"
+priority = 0.5
+filename = "sitemap.xml"
+
 
 [markup.highlight]
 style = "dracula"
