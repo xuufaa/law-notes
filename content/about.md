@@ -21,9 +21,12 @@ draft: false
 ### 找到我
 
 - **主站**：[xuufaa.com](https://xuufaa.com)
+- **留言**：[huiyin.xuufaa.com](https://huiyin.xuufaa.com)
+- **音乐**：[music.xuufaa.com](https://music.xuufaa.com)
 - **GitHub**：[github.com/xuufaa](https://github.com/xuufaa/)
 - **邮箱**：[law@xuufaa.com](mailto:law@xuufaa.com)
-- **微信公众号**：太爱自由
+
+- **搜索🔍微信公众号**：太爱自由 
 
 ---
 

@@ -1,0 +1,216 @@
+baseURL = "https://law.xuufaa.com/"
+languageCode = "zh-cn"
+title = "xuufaa · 法考笔记"
+theme = "PaperMod"
+
+enableRobotsTXT = true
+hasCJKLanguage = true
+
+
+[pagination]
+pagerSize = 10
+
+
+[params]
+defaultTheme = "auto"
+disableThemeToggle = false
+themeColor = "blue"
+
+ShowReadingTime = true
+ShowBreadCrumbs = true
+ShowPostNavLinks = true
+ShowToc = true
+
+comments = false
+ShowShareButtons = false
+ShowCodeCopyButtons = true
+
+homeFullContent = false
+ShowAllPostsOnHome = true
+ShowPostSummary = true
+
+
+[params.homeInfoParams]
+Title = "**📚 xuufaa 博客**"
+
+Content = """
+专注于法律职业资格考试学习资料整理。
+
+涵盖：
+民法、刑法、行政法、
+民诉法、刑诉法、商经知、
+理论法与国际法。
+
+持续更新：
+历年真题解析、重点法条、
+思维导图与学习笔记。
+"""
+
+
+[[params.socialIcons]]
+name = "github"
+url = "https://github.com/xuufaa/"
+
+
+[[params.socialIcons]]
+name = "email"
+url = "mailto:law@xuufaa.com"
+
+
+
+[params.assets]
+favicon = "favicon.ico"
+
+
+# Umami 访问统计（读取方：layouts/_partials/extend_head.html）
+[params.umami]
+websiteId = "f8e8b2aa-1818-429f-b333-1ce69569c793"
+domains = ["law.xuufaa.com"]
+
+
+
+[outputs]
+home = ["HTML", "RSS", "JSON"]
+page = ["HTML"]
+
+
+# Sitemap：供搜索引擎抓取全站文章
+# 访问 /sitemap.xml 查看；robots.txt 已自动声明该地址
+# 需要在 sitemap 中排除的页面，在对应 front matter 写 sitemap.disable: true
+[sitemap]
+changefreq = "weekly"
+priority = 0.5
+filename = "sitemap.xml"
+
+
+[markup.highlight]
+style = "dracula"
+
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = true
+
+
+# ======================
+# 一级导航
+# ======================
+
+
+[[menu.main]]
+name = "首页"
+url = "/"
+weight = 1
+
+
+[[menu.main]]
+name = "搜索"
+url = "/search/"
+weight = 2
+
+
+[[menu.main]]
+name = "法考"
+identifier = "law"
+url = "/law/"
+weight = 3
+
+
+[[menu.main]]
+name = "标签"
+url = "/tags/"
+weight = 4
+
+
+[[menu.main]]
+name = "图书推荐"
+url = "/posts/books/"
+weight = 5
+
+
+[[menu.main]]
+name = "My Digital Hub"
+url = "/posts/my-digital-hub/"
+weight = 6
+
+
+[[menu.main]]
+name = "关于"
+url = "/about/"
+weight = 7
+
+
+
+# ======================
+# 法考子菜单
+# ======================
+
+
+[[menu.main]]
+parent = "law"
+name = "民法"
+url = "/posts/civil/"
+weight = 1
+
+
+[[menu.main]]
+parent = "law"
+name = "刑法"
+url = "/posts/criminal/"
+weight = 2
+
+
+[[menu.main]]
+parent = "law"
+name = "行政法"
+url = "/posts/admin/"
+weight = 3
+
+
+[[menu.main]]
+parent = "law"
+name = "民诉法"
+url = "/posts/civil-procedure/"
+weight = 4
+
+
+[[menu.main]]
+parent = "law"
+name = "刑诉法"
+url = "/posts/criminal-procedure/"
+weight = 5
+
+
+[[menu.main]]
+parent = "law"
+name = "商经知"
+url = "/posts/commercial/"
+weight = 6
+
+
+[[menu.main]]
+parent = "law"
+name = "理论法"
+url = "/posts/theory/"
+weight = 7
+
+
+[[menu.main]]
+parent = "law"
+name = "国际法"
+url = "/posts/international/"
+weight = 8
+
+
+[[menu.main]]
+parent = "law"
+name = "PDF资料库 📂"
+url = "/posts/pdfs-truepaper/"
+weight = 9
+
+
+[[menu.main]]
+parent = "law"
+name = "其他课程 📘"
+url = "/posts/others-courses/"
+weight = 10
