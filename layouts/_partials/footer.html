@@ -1,0 +1,12 @@
+{{- $startYear := 2022 -}}
+{{- $nowYear := now.Year -}}
+{{- $yearRange := cond (gt $nowYear $startYear) (printf "%d–%d" $startYear $nowYear) (printf "%d" $startYear) -}}
+
+<footer class="footer">
+  <span>Copyright © {{ $yearRange }} xuufaa · 博客</span> ·
+  <span>
+    Powered by
+    <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &amp;
+    <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener noreferrer" target="_blank">PaperMod</a>
+  </span>
+</footer>
