@@ -1,9 +1,11 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # =====================================
 # 🧭 Hugo law-notes 博客自动新建文章脚本
 # 作者: xuufaa
-# 更新时间: 2025-11-01
+# 更新时间: 2026-12-25
 # =====================================
+
+set -euo pipefail
 
 export LANG=zh_CN.UTF-8
 export LC_ALL=zh_CN.UTF-8
@@ -11,36 +13,90 @@ export LC_CTYPE=zh_CN.UTF-8
 
 POSTS_DIR="content/posts"
 
-echo "📂 请选择要写入的学科目录（输入序号）:"
-select SUBJECT in $(ls -d $POSTS_DIR/*/ | xargs -n1 basename); do
-  TARGET_DIR="$POSTS_DIR/$SUBJECT"
-  break
+is_exit_cmd() {
+  local lower
+  lower=$(printf '%s' "$1" | tr '[:upper:]' '[:lower:]')
+  [ "$lower" = "exit" ] || [ "$lower" = "quit" ]
+}
+
+DIRS=()
+while IFS= read -r dir; do
+  [ -n "$dir" ] && DIRS+=("$dir")
+done < <(find "$POSTS_DIR" -mindepth 1 -maxdepth 1 -type d | sort)
+
+if [ "${#DIRS[@]}" -eq 0 ]; then
+  echo "❌ 未找到任何学科目录: $POSTS_DIR"
+  exit 1
+fi
+
+echo "📂 请选择要写入的学科目录（输入序号，输入 exit 退出）:"
+i=1
+for dir in "${DIRS[@]}"; do
+  printf "  %d) %s\n" "$i" "$(basename "$dir")"
+  i=$((i + 1))
 done
 
-read -e -p "📝 请输入文章标题（中文）: " TITLE
-read -e -p "📚 请输入系列名称（如：李建伟系列，可留空）: " SERIES
-read -e -p "🔖 请输入标签（多个用英文逗号分隔）: " TAGS
+SUBJECT=""
+while true; do
+  read -r -p "#? " CHOICE
+  if is_exit_cmd "$CHOICE"; then
+    echo "👋 已取消新建博客。"
+    exit 0
+  fi
+  if [[ "$CHOICE" =~ ^[0-9]+$ ]] && [ "$CHOICE" -ge 1 ] && [ "$CHOICE" -le "${#DIRS[@]}" ]; then
+    SUBJECT="$(basename "${DIRS[$((CHOICE - 1))]}")"
+    break
+  fi
+  echo "⚠️ 请输入 1-${#DIRS[@]} 之间的序号，或输入 exit 退出。"
+done
 
-# ✅ 忽略无法转换的字符并静默处理
-SLUG=$(echo "$TITLE" | LANG=C iconv -c -t ascii//TRANSLIT 2>/dev/null | sed 's/[[:space:]]\+/-/g' | sed 's/[^a-zA-Z0-9_-]//g' | tr 'A-Z' 'a-z')
+TARGET_DIR="$POSTS_DIR/$SUBJECT"
+
+read -e -p "📝 请输入文章标题（中文，输入 exit 退出）: " TITLE
+if is_exit_cmd "$TITLE"; then
+  echo "👋 已取消新建博客。"
+  exit 0
+fi
+if [ -z "${TITLE// }" ]; then
+  echo "❌ 标题不能为空。"
+  exit 1
+fi
+
+read -e -p "📚 请输入系列名称（如：李建伟系列，可留空，输入 exit 退出）: " SERIES
+if is_exit_cmd "$SERIES"; then
+  echo "👋 已取消新建博客。"
+  exit 0
+fi
+
+read -e -p "🔖 请输入标签（多个用英文逗号分隔，输入 exit 退出）: " TAGS
+if is_exit_cmd "$TAGS"; then
+  echo "👋 已取消新建博客。"
+  exit 0
+fi
+
+SLUG=$(printf '%s' "$TITLE" | LANG=C iconv -c -t ascii//TRANSLIT 2>/dev/null | sed 's/[[:space:]]\+/-/g' | sed 's/[^a-zA-Z0-9_-]//g' | tr 'A-Z' 'a-z')
 [ -z "$SLUG" ] && SLUG="note"
 
-# ✅ 文件名日期格式：2025-11-01-22-36
 TIMESTAMP=$(date +"%Y-%m-%d-%H-%M")
-# ✅ Front Matter 时间格式：2025-11-01T22:36:00+08:00
 DATE=$(date +"%Y-%m-%dT%H:%M:%S+08:00")
 
 FILENAME="${TIMESTAMP}-${SUBJECT}-${SLUG}.md"
 FULL_PATH="$TARGET_DIR/$FILENAME"
 
+if [ -n "${TAGS// }" ]; then
+  FORMATTED_TAGS=$(printf '%s' "$TAGS" | sed -E 's/[[:space:]]*,[[:space:]]*/", "/g; s/^/"/; s/$/"/')
+else
+  FORMATTED_TAGS=""
+fi
+
 cat <<EOF > "$FULL_PATH"
 ---
-title: "$TITLE"  # 文章标题
+title: "$TITLE"
 date: $DATE
 draft: false
 series: ["$SERIES"]
 categories: ["$SUBJECT"]
-tags: [$(echo $TAGS | sed 's/, */, "/g' | sed 's/^/"/' | sed 's/$/"/')]
+tags: [$FORMATTED_TAGS]
 description: "简短说明，如：${TITLE}精要整理"
 ---
 
@@ -62,11 +118,6 @@ description: "简短说明，如：${TITLE}精要整理"
 
 （摘录或整理书中重点、案例、法条逻辑。）
 
-- 示例：
-  - 公司设立与法人资格
-  - 股东出资与瑕疵责任
-  - 董事职责与内部治理
-
 ---
 
 ### 三、个人理解与笔记
@@ -77,7 +128,7 @@ description: "简短说明，如：${TITLE}精要整理"
 
 ### 四、延伸阅读 / 参考资料
 
-- 《中华人民共和国公司法（2024修订）》  
+- 相关法条或参考资料  
 
 ---
 

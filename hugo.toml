@@ -129,9 +129,11 @@ weight = 5
 
 
 [[menu.main]]
-name = "My Digital Hub"
-url = "/posts/my-digital-hub/"
-weight = 6
+  identifier = "nav-digital-hub"
+  name = "My Digital Hub"
+  pageRef = "/posts/my-digital-hub"
+  url = "/posts/my-digital-hub/"
+  weight = 6
 
 
 [[menu.main]]
