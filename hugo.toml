@@ -8,7 +8,7 @@ hasCJKLanguage = true
 
 
 [pagination]
-pagerSize = 10
+pagerSize = 100
 
 
 [params]
