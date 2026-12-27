@@ -213,6 +213,6 @@ weight = 9
 
 [[menu.main]]
 parent = "law"
-name = "其他课程 📘"
-url = "/posts/others-courses/"
+name = "案例 📘"
+url = "/posts/legal-case/"
 weight = 10
