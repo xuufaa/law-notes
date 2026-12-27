@@ -1,0 +1,56 @@
+{{- if gt .TotalPages 1 }}
+<nav class="custom-pagination" aria-label="分页导航">
+  <div class="pagination-info">
+    第 <strong>{{ .PageNumber }}</strong> / <strong>{{ .TotalPages }}</strong> 页（共 {{ .TotalNumberOfElements }} 篇）
+  </div>
+
+  <div class="pagination-links">
+    {{- if .HasPrev }}
+    <a class="page-btn" href="{{ .Prev.URL }}">« 上一页</a>
+    {{- end }}
+
+    {{- range .Pagers }}
+      {{- $diff := sub .PageNumber $.PageNumber }}
+      {{- if or (eq .PageNumber 1) (eq .PageNumber $.TotalPages) (and (ge $diff -2) (le $diff 2)) }}
+        {{- if eq . $.PageNumber }}
+          <span class="page-btn active">{{ .PageNumber }}</span>
+        {{- else }}
+          <a class="page-btn" href="{{ .URL }}">{{ .PageNumber }}</a>
+        {{- end }}
+      {{- else if or (eq $diff -3) (eq $diff 3) }}
+        <span class="page-ellipsis">…</span>
+      {{- end }}
+    {{- end }}
+
+    {{- if .HasNext }}
+    <a class="page-btn" href="{{ .Next.URL }}">下一页 »</a>
+    {{- end }}
+  </div>
+
+  <div class="pagination-jump">
+    <span>跳转至第</span>
+    <input id="jump-page-input" type="number" min="1" max="{{ .TotalPages }}" value="{{ .PageNumber }}" />
+    <span>页</span>
+    <button type="button" onclick="jumpToPage({{ .TotalPages }})">跳转</button>
+  </div>
+</nav>
+
+<script>
+function jumpToPage(totalPages) {
+  const input = document.getElementById('jump-page-input');
+  let target = parseInt(input.value, 10);
+  if (isNaN(target) || target < 1) target = 1;
+  if (target > totalPages) target = totalPages;
+
+  // 根据当前路径推导分页 URL（兼容首页 /page/2/ 和栏目页 /posts/legal-case/page/2/）
+  const path = window.location.pathname;
+  const base = path.replace(/page\/\d+\/?$/, '');
+  if (target === 1) {
+    window.location.href = base;
+  } else {
+    window.location.href = base.replace(/\/?$/, '/') + 'page/' + target + '/';
+  }
+}
+</script>
+{{- end }}
+
