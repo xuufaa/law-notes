@@ -7,8 +7,7 @@ categories: ["个人记录"]
 tags: ["心情"]
 description: "简短说明，如：724暴雨心情"
 aliases:
-  - /posts/others-courses/2026-07-23-23-19-others-courses-724/
-  - /posts/my-digita-hub/2026-07-23-23-19-others-courses-724/
+  - /posts/my-digital-hub/2026-07-23-23-19-my-digital-hub-724/
 ---
 
 ## 📘 724暴雨

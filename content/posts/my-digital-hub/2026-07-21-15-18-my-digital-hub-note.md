@@ -7,12 +7,9 @@ categories: ["个人记录"]
 tags: ["静气"]
 description: "简短说明，如：一身静气沉稳内敛精要整理"
 aliases:
-  - /posts/theory/2026-07-21-15-18-theory-note/
-  - /posts/theory/2026-07-21-15-18-others-courses/
-  - /posts/others-courses/2026-07-21-15-18-others-courses/
-  - /posts/others-courses/2026-07-24-22-16-others-courses/
-  - /posts/my-digital-hub/2026-07-24-22-16-others-courses/
-  - /posts/my-digita-hub/2026-07-21-15-18-others-courses/
+  - /posts/my-digital-hub/2026-07-21-15-18-my-digital-hub-note/
+  - /posts/my-digital-hub/2026-07-21-15-18-my-digital-hub/
+  - /posts/my-digital-hub/2026-07-24-22-16-my-digital-hub/
 ---
 
 ## 📘 一身静气沉稳内敛
