@@ -111,8 +111,8 @@ weight = 2
 
 [[menu.main]]
 name = "法考"
-identifier = "law"
-url = "/law/"
+identifier = "posts"
+url = "/posts/"
 weight = 3
 
 
@@ -143,76 +143,3 @@ weight = 7
 
 
 
-# ======================
-# 法考子菜单
-# ======================
-
-
-[[menu.main]]
-parent = "law"
-name = "民法"
-url = "/posts/civil/"
-weight = 1
-
-
-[[menu.main]]
-parent = "law"
-name = "刑法"
-url = "/posts/criminal/"
-weight = 2
-
-
-[[menu.main]]
-parent = "law"
-name = "行政法"
-url = "/posts/admin/"
-weight = 3
-
-
-[[menu.main]]
-parent = "law"
-name = "民诉法"
-url = "/posts/civil-procedure/"
-weight = 4
-
-
-[[menu.main]]
-parent = "law"
-name = "刑诉法"
-url = "/posts/criminal-procedure/"
-weight = 5
-
-
-[[menu.main]]
-parent = "law"
-name = "商经知"
-url = "/posts/commercial/"
-weight = 6
-
-
-[[menu.main]]
-parent = "law"
-name = "理论法"
-url = "/posts/theory/"
-weight = 7
-
-
-[[menu.main]]
-parent = "law"
-name = "国际法"
-url = "/posts/international/"
-weight = 8
-
-
-[[menu.main]]
-parent = "law"
-name = "PDF资料库 📂"
-url = "/posts/pdfs-truepaper/"
-weight = 9
-
-
-[[menu.main]]
-parent = "law"
-name = "案例 📘"
-url = "/posts/legal-case/"
-weight = 10
