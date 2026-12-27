@@ -48,7 +48,7 @@ ul.resources li{padding:.55rem 0}
 
 <ul class="card resources">
   <li><a href="/pdfs-truepaper/">PDF资料库 📂</a></li>
-  <li><a href="/others-courses/">其他课程 📘</a></li>
+  <li><a href="/legal-case/">案例整理 📘</a></li>
 </ul>
 
 ---
