@@ -1,8 +1,8 @@
 ---
-title: "个人笔记 📒"
+title: "分类 📒"
 date: 2025-11-01
 draft: false
 hidemeta: true
-description: "系统整理法考八大学科核心笔记与真题资料"
+description: "系统整理八大学科核心笔记、真题资料和相关案例"
 weight: 1
 ---
